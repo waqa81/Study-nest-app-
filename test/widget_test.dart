@@ -8,13 +8,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_application_2/screen/login_screen.dart';
+import 'package:flutter_application_2/view/login_screen.dart';
 
 void main() {
   testWidgets('Login screen smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const LoginApp());
+    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
 
     expect(find.text('StudyNest'), findsOneWidget);
-    expect(find.text('New Nest? Sign up'), findsOneWidget);
+    expect(
+      find.text("Don't have an account? Sign up", findRichText: true),
+      findsOneWidget,
+    );
   });
 }
